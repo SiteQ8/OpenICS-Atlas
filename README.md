@@ -149,6 +149,8 @@ OpenICS-Atlas/
 
 ## Demo Data
 
+Demo data: the results shown on the live demo are hardcoded samples that only show how the tool works. The exposure counts and assets in them are synthetic and describe no real deployment. Live counts appear only when you connect your own Shodan key.
+
 All exposure data is **synthetic** and does not represent real-world ICS deployments. The data is structured to demonstrate realistic patterns:
 
 - **30+ countries** with exposure counts per protocol
