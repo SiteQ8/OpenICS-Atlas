@@ -4,7 +4,7 @@
 const PLATES = [
   {
     id: 'modbus', name: 'Modbus/TCP', port: 'TCP 502', used: 'Water, energy and factories',
-    about: 'The oldest of the eight and the most common. Any device that reaches the controller can read a value or write one, because the protocol never asks who is calling.',
+    about: 'The oldest of the eight and one of the most widely used. Any device that reaches the controller can read a value or write one, because the protocol never asks who is calling.',
     signin: 'None', crypto: 'None', safer: 'Modbus/TCP Security, over TLS on port 802',
     todo: ['Keep port 502 inside the control network, and never on the internet', 'Allow writes only from the stations that need them', 'Alert on a write that comes from a new address', 'Put a gateway that speaks TLS in front of devices you cannot replace'],
     attacks: ['FrostyGoop, 2024: wrote to heating controllers in Lviv, Ukraine, and left apartment buildings cold in winter'],
@@ -43,7 +43,7 @@ const PLATES = [
     about: 'Carries CIP, the language of Rockwell and many other makers, over ordinary Ethernet. One kind of message configures a device and another moves its inputs and outputs.',
     signin: 'None by default', crypto: 'None by default', safer: 'CIP Security, over TLS and DTLS',
     todo: ['Turn on CIP Security where the devices have it', 'Keep the messages that move inputs and outputs inside their own cell', 'Separate the cells of the line with a firewall', 'Block ports 44818 and 2222 at the edge of the plant'],
-    attacks: [],
+    attacks: ['Water and energy sites in the United States, 2026 (advisory AA26-097A): actors tied to Iran reached Rockwell controllers over the internet with the maker’s own software, then changed and deleted their programs'],
     flaws: [['CVE-2023-3595', 'Rockwell 1756 EN2 and EN3 modules: crafted CIP messages run code'], ['CVE-2021-22681', 'Rockwell Logix: the key that proves the engineering software can be extracted']],
     counts: { US: 210, CN: 95, DE: 40, IN: 35, CA: 30, JP: 28, BR: 25, GB: 22, MX: 18, KR: 15, IT: 12, FR: 10, AU: 8 }
   },
@@ -67,8 +67,8 @@ const PLATES = [
   },
   {
     id: 's7comm', name: 'S7comm', port: 'TCP 102', used: 'Siemens S7 controllers',
-    about: 'The protocol of Siemens controllers. The S7-300 and S7-400 accept it with no check. The S7-1200 and S7-1500 speak its successor, S7comm-plus, which runs over TLS since TIA Portal V17.',
-    signin: 'None, a password in newer models', crypto: 'None, TLS in newer models', safer: 'S7comm-plus over TLS',
+    about: 'The protocol of Siemens controllers. The S7-300 and S7-400 accept it with no check unless a protection level is set. The S7-1200 and S7-1500 speak its successor, S7comm-plus, which runs over TLS since TIA Portal V17.',
+    signin: 'None by default, a password can be set', crypto: 'None, TLS in newer models', safer: 'S7comm-plus over TLS',
     todo: ['Use TLS between the engineering software and the newer controllers', 'Set the access level of every controller', 'Keep engineering stations in a zone of their own', 'Alert on a read or a write from a station you do not know'],
     attacks: ['Stuxnet, 2010: rewrote the S7 controllers that drove centrifuges at Natanz'],
     flaws: [['CVE-2022-38465', 'S7-1200 and S7-1500: one private key for the whole family could be extracted'], ['CVE-2020-15782', 'S7-1200 and S7-1500: the memory protection can be bypassed from the network']],
@@ -89,7 +89,7 @@ const COUNTRIES = {
 };
 
 const CHECKLISTS = [
-  { title: 'Zones and conduits', standard: 'IEC 62443-3-3', items: [
+  { title: 'Zones and conduits', standard: 'IEC 62443-3-2 and 3-3', items: [
     'Group the plant into zones and write down the conduits between them',
     'Put a firewall between each pair of levels',
     'Send data from level 3 to level 4 through a one way device where nothing has to come back',
@@ -141,7 +141,7 @@ const CHECKLISTS = [
     'Follow the changes in the asset inventory',
     'Read the events of the office and the plant together',
     'Hunt for intruders in the plant every quarter'] },
-  { title: 'Updates', standard: 'IEC 62443-2-3', items: [
+  { title: 'Updates', standard: 'IEC TR 62443-2-3', items: [
     'Keep an inventory with the firmware version of each device',
     'Subscribe to the security notices of the makers you buy from',
     'Test an update on a copy before it reaches the plant',

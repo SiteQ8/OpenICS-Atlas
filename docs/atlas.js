@@ -151,7 +151,7 @@
   function sheet() {
     var c = CHECKLISTS[at];
     $('s-title').textContent = c.title;
-    $('s-standard').textContent = 'Follows ' + c.standard;
+    $('s-standard').textContent = 'Starts from ' + c.standard;
     fill($('s-items'), c.items.map(function (t, j) {
       var li = el('li'), label = el('label'), box = el('input');
       box.type = 'checkbox';

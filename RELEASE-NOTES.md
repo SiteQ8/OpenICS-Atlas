@@ -10,6 +10,7 @@
 - Taken out: the sign in screen, which protected nothing, the risk percentages and the trend chart, which had no source, and the mention of live Shodan counts, which were never connected
 - The iptables and nftables templates now let the answers of the controller back through
 - An About page, a note on the first visit and a tour
+- Checked against the sources again: S7-300 and S7-400 controllers do have a password that can be set, zones and conduits come from IEC 62443-3-2 as well, and the attacks of 2026 on Rockwell controllers in the United States are on the EtherNet/IP plate
 
 ## 2.5.0, March 2026
 

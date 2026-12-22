@@ -23,7 +23,7 @@ Add it to `PLATES`:
 
 ## A new check
 
-Add it to its list in `CHECKLISTS`: one sentence that says what to do, following the standard named in the list.
+Add it to its list in `CHECKLISTS`: one sentence that says what to do. Start from the standard named in the list, and say so in the pull request when the check goes further.
 
 ## Before you send it
 
