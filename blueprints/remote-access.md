@@ -1,14 +1,16 @@
-# Remote Access via DMZ + Jump Host
+# Remote access through a DMZ and a jump host
 
-**Objective:** provide controlled maintenance access to ICS without exposing control networks directly.
+The aim is to let an engineer maintain the plant without exposing the control network.
 
-## Pattern
-1. **VPN** terminates into the **ICS DMZ**.
-2. **Jump Host** (broker) provides RDP/SSH to Level 3 assets.
-3. Session **recording**, **file transfer restriction**, **MFA**, and **time-bound** access.
-4. Strict ACLs from DMZ → L3; **no inbound from internet to L3**.
+## How it works
 
-## Guardrails
-- Non-persistent admin accounts; approvals via change tickets.
-- Break-glass process with post-access review.
-- Patch and AV definitions staged in DMZ, pulled by L3 on schedule.
+1. The VPN ends in the DMZ of the plant, not inside the plant.
+2. From there the engineer reaches a jump host, and the jump host opens RDP or SSH to level 3.
+3. The session needs a second factor, is recorded, runs for a set window, and moves no files unless that was approved.
+4. The firewall allows only the jump host from the DMZ to level 3. Nothing reaches level 3 from the internet.
+
+## What keeps it safe
+
+- Administrator accounts exist for the length of the job, and each job has a change ticket
+- The emergency access is written down, and reviewed each time it is used
+- Updates and antivirus definitions wait in the DMZ, and level 3 fetches them on a schedule

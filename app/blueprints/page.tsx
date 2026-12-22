@@ -20,7 +20,7 @@ export default function Blueprints() {
           <p className="text-sm text-gray-700">
             Two-step access: VPN into the ICS DMZ, then brokered RDP/SSH to ICS. Record sessions, enforce MFA, and restrict copy/paste.
           </p>
-          <Link className="text-sm mt-2 inline-block" href="/protocol/modbus">View checklists →</Link>
+          <Link className="text-sm mt-2 inline-block" href="/protocol/modbus">See the checklists</Link>
         </div>
       </div>
     </div>

@@ -3,7 +3,7 @@ import type { Metadata } from "next";
 
 export const metadata: Metadata = {
   title: "OpenICS-Atlas",
-  description: "Map, simulate, and harden ICS exposure — Shodan-aware, vendor-neutral, open source."
+  description: "An atlas of the protocols that run plants."
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
@@ -24,7 +24,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <main className="container py-6">{children}</main>
         <footer className="border-t border-gray-200">
           <div className="container py-6 text-sm text-gray-600">
-            © 2025 Ali AlEnezi · <a href="https://www.linkedin.com/in/alenizi/" target="_blank" rel="noreferrer">LinkedIn</a>
+            © 2025 Ali AlEnezi, <a href="https://www.linkedin.com/in/alenizi/" target="_blank" rel="noreferrer">LinkedIn</a>
           </div>
         </footer>
       </body>

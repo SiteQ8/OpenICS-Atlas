@@ -1,21 +1,20 @@
-# QUICK START
+# Quick start
 
-## Prereqs
-- Node.js 18+ (or 20+)
-- pnpm (recommended) or npm
+The atlas is a static page. Open https://siteq8.github.io/OpenICS-Atlas/ or serve it from a clone:
 
-## Install & run (offline demo)
 ```bash
-pnpm install   # or npm install
-pnpm dev       # or npm run dev
+python3 -m http.server --directory docs 8000
 ```
 
-Open http://localhost:3000 — the map uses bundled demo data.
+Then open http://localhost:8000.
 
-## Optional: Shodan mode
-Create `.env.local` with:
-```
-SHODAN_API_KEY=YOUR_KEY
+## The first version
+
+The folder `app/` is a Next.js prototype with four protocols and the same made up counts. It needs Node.js 18 or later.
+
+```bash
+npm install
+npm run dev
 ```
 
-The app will prefer live aggregated counts (facets) when the key is present. The API only emits **aggregates**; no host data.
+The route `/api/shodan` answers with the sample counts. It does not call Shodan, and it needs no key.

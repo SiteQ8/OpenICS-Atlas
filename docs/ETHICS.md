@@ -1,6 +1,7 @@
-# ETHICS & SAFETY
+# Using the atlas responsibly
 
-OpenICS-Atlas is for **defensive education** and awareness:
-- The included API endpoint only returns **aggregated counts**; it is designed to avoid targeting individual devices.
-- Do not scan or probe networks you do not own/operate or have explicit written permission to assess.
-- Comply with all applicable laws and the Shodan Terms of Service.
+OpenICS-Atlas is for defence and teaching.
+
+- It has no live data. The device counts are made up, and nothing in the atlas scans or contacts a device.
+- Do not scan or test a network you do not own or have written permission to test. A probe that is harmless in an office can stop a controller.
+- Follow the law of the country you work in, and the terms of any service you use.

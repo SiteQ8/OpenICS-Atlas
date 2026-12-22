@@ -29,7 +29,7 @@ export default async function ProtocolPage({ params }: Params) {
           </ul>
         </div>
       </div>
-      <Link href="/">← Back to map</Link>
+      <Link href="/">Back to the map</Link>
     </div>
   );
 }

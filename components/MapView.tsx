@@ -35,7 +35,7 @@ export default function MapView({ exposure }: { exposure: Exposure }) {
         </Geographies>
       </ComposableMap>
       <div className="mt-3 text-xs text-gray-600">
-        Darker blue indicates higher aggregated counts. (Demo data when offline.)
+        A darker blue is a higher count. The numbers are made up.
       </div>
     </div>
   );

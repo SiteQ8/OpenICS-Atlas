@@ -1,7 +1,7 @@
-# Firewall Baseline (OT Conduits)
+# Firewall between two zones of the plant
 
-- Default-deny; explicit allowlists by source/dest/port/protocol
-- Separate rulesets for north-south vs. east-west
-- Log drops on OT protocol ports (e.g., 502 Modbus, 20000 DNP3, 44818/2222 CIP)
-- Rate-limit new connections and malformed packets
-- Prefer application-aware filtering where possible
+- Refuse everything, then allow by source, destination, port and protocol
+- Keep separate rules for traffic between levels and traffic inside a level
+- Log what is refused on industrial ports, such as 502 for Modbus, 20000 for DNP3, 44818 and 2222 for EtherNet/IP
+- Limit the rate of new connections, and drop malformed packets
+- Prefer a firewall that understands the protocol and can tell a read from a write

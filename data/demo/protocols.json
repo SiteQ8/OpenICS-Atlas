@@ -36,7 +36,7 @@
       "Block UDP/TCP CIP ports at the perimeter; allow only whitelisted peers.",
       "Disable default/unused services; avoid broadcast domains spanning trust zones.",
       "Use VLANs and L3.5 firewalls between cells/areas.",
-      "Continuously inventory and basel ine device identities and EDS/firmware."
+      "Continuously inventory and baseline device identities and EDS/firmware."
     ]
   }
 }

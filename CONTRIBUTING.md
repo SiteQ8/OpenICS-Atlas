@@ -1,30 +1,30 @@
 # Contributing to OpenICS-Atlas
 
-## Adding Protocols
+Everything the page shows is in `docs/data.js`.
 
-Edit the `PROTOCOLS` array in `docs/index.html`:
+## A new protocol
+
+Add it to `PLATES`:
 
 ```javascript
-{id:'profinet', name:'PROFINET', port:34962, risk:'high',
- desc:'Description...',
- vendors:['Siemens','Phoenix Contact'],
- cves:['CVE-...'],
- mitigations:['...']}
+{
+  id: 'profinet', name: 'PROFINET', port: '...', used: 'Factory lines',
+  about: 'Two or three sentences.',
+  signin: '...', crypto: '...', safer: '...',
+  todo: ['Four steps that protect it'],
+  attacks: ['Name, year: what happened'],
+  flaws: [['CVE-...', 'Product: what goes wrong']],
+  counts: { DE: 40, US: 25 }
+}
 ```
 
-Also add exposure data to the `EXPOSURE` object.
+- Name your source for every port, attack and CVE in the pull request. A CVE belongs on a plate only when the product speaks that protocol.
+- The counts are samples. Do not add counts taken from a real scan.
 
-## Adding Hardening Controls
+## A new check
 
-Add to the `CHECKLISTS` array with the standard reference.
+Add it to its list in `CHECKLISTS`: one sentence that says what to do, following the standard named in the list.
 
-## Code Standards
-- Static HTML/CSS/JS for `docs/` (GitHub Pages)
-- Next.js + TypeScript for `app/` (development server)
-- All data is synthetic — do not include real exposure data
-- Follow the industrial SCADA aesthetic (dark theme, amber/cyan accents)
+## Before you send it
 
-## Submitting
-1. Fork → branch → edit → test → PR
-2. Include the standard reference for any new controls
-3. Verify all protocols have port, risk, description, vendors, CVEs, mitigations
+Open the page and go through its four parts, on a wide window and on a narrow one.

@@ -30,23 +30,22 @@ export default function Page() {
         <div className="card">
           <h3 className="font-semibold mb-2">What am I seeing?</h3>
           <p className="text-sm text-gray-700">
-            Aggregated counts of internet-exposed services by country for the selected ICS protocol.
-            In demo mode, values come from bundled JSON.
+            Sample counts of devices by country for one protocol. The numbers are made up.
           </p>
         </div>
         <div className="card">
           <h3 className="font-semibold mb-2">Blueprints</h3>
           <p className="text-sm text-gray-700">
-            Explore Purdue, DMZ, and jump-host patterns. Toggle controls and see how blast radius changes.
+            The Purdue levels, the DMZ and the jump host.
           </p>
-          <Link className="text-sm mt-2 inline-block" href="/blueprints">Open blueprints →</Link>
+          <Link className="text-sm mt-2 inline-block" href="/blueprints">Open the blueprints</Link>
         </div>
         <div className="card">
           <h3 className="font-semibold mb-2">Exports</h3>
           <p className="text-sm text-gray-700">
-            Generate starter iptables/nftables and a jump-host hardening checklist to operationalize defenses.
+            Starting rules for iptables and nftables, and a checklist for the jump host.
           </p>
-          <a className="text-sm mt-2 inline-block" href="/protocol/modbus">See protocol guidance →</a>
+          <a className="text-sm mt-2 inline-block" href="/protocol/modbus">Read about the protocol</a>
         </div>
       </div>
     </div>

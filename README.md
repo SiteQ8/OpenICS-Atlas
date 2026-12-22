@@ -1,216 +1,120 @@
-<div align="center">
+<!-- logo -->
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/about/logo-dark.svg">
+    <img src="docs/about/logo.svg" height="84" alt="OpenICS-Atlas">
+  </picture>
+</p>
+<!-- /logo -->
 
-<img src="docs/screenshots/banner.svg" width="100%" alt="OpenICS-Atlas Banner"/>
+# OpenICS-Atlas
 
-<br>
+An atlas of eight protocols that run water, power, factories and buildings. Each one has a plate: what it is used for, what it lacks, how to protect it, the attacks that used it and known flaws in products that speak it. Beside the plates are the Purdue levels, six checklists and a made up plant to practise on.
 
-[![Live Demo](https://img.shields.io/badge/🚀-Live_Demo-f0a500?style=flat-square)](https://siteq8.github.io/OpenICS-Atlas)
-[![Version](https://img.shields.io/badge/version-2.5-00d4ff?style=flat-square)]()
-[![License](https://img.shields.io/badge/license-Apache_2.0-2ed573?style=flat-square)](LICENSE)
-[![ICS Protocols](https://img.shields.io/badge/protocols-8-ff4757?style=flat-square)]()
-[![Hardening Controls](https://img.shields.io/badge/controls-72-f0a500?style=flat-square)]()
-[![Standards](https://img.shields.io/badge/IEC_62443_|_NIST_800--82_|_NERC_CIP-151d28?style=flat-square)]()
+**[Open the atlas](https://siteq8.github.io/OpenICS-Atlas/)**. It runs in the browser, and the ticks on the checklists stay there.
 
-**Map, simulate, and harden ICS/OT exposure, Shodan-aware, vendor-neutral, open source.**
+![The atlas open on Modbus/TCP](docs/screenshots/atlas.png)
 
-[Live Demo](https://siteq8.github.io/OpenICS-Atlas) · [Quick Start](#-quick-start) · [Protocols](#-protocols) · [Hardening](#-hardening-checklists) · [Contributing](#-contributing)
+## The plates
+
+| Protocol | Port | Used in | Sign in | Encryption | The safer form of it |
+| --- | --- | --- | --- | --- | --- |
+| Modbus/TCP | TCP 502 | Water, energy and factories | None | None | Modbus/TCP Security, over TLS on port 802 |
+| DNP3 | TCP 20000 | Electricity and water utilities | Optional | None | Secure Authentication, inside TLS or a VPN |
+| IEC 60870-5-104 | TCP 2404 | Power grids | None | None | IEC 62351, parts 3 and 5 |
+| IEC 61850 | TCP 102 for MMS | Inside substations | None by default | None by default | IEC 62351, parts 4 and 6 |
+| EtherNet/IP | TCP 44818, UDP 2222 | Factory lines | None by default | None by default | CIP Security, over TLS and DTLS |
+| OPC UA | TCP 4840 | Between controllers and other systems | Built in, can be left off | Built in, can be left off | Sign and encrypt, with your own certificates |
+| BACnet/IP | UDP 47808 | Buildings | None | None | BACnet/SC, over TLS |
+| S7comm | TCP 102 | Siemens S7 controllers | None, a password in newer models | None, TLS in newer models | S7comm-plus over TLS |
+
+## The checklists
+
+Six lists of twelve checks, 72 in all, in plain words. Each follows a standard, and the text of the standard is what counts in an audit.
+
+| List | Follows |
+| --- | --- |
+| Zones and conduits | IEC 62443-3-3 |
+| Controllers | NIST SP 800-82 |
+| Remote access | NERC CIP-005 |
+| Monitoring | MITRE ATT&CK for ICS |
+| Updates | IEC 62443-2-3 |
+| Incidents | NIST SP 800-61 |
+
+## Files for the plant
+
+| File | What it is |
+| --- | --- |
+| [blueprints/remote-access.md](blueprints/remote-access.md) | Remote access through a DMZ and a jump host |
+| [checklists/jump-host.md](checklists/jump-host.md) | Hardening the jump host |
+| [checklists/firewall-baseline.md](checklists/firewall-baseline.md) | What a firewall between two zones should do |
+| [policies/iptables-template.md](policies/iptables-template.md), [policies/nftables-template.md](policies/nftables-template.md) | Starting rules that let one station reach one controller on port 502 |
+| [labs/modbus_mock](labs/modbus_mock) | A small server that answers like a Modbus device, to practise segmentation on |
+
+## Run it on your machine
+
+```bash
+git clone https://github.com/SiteQ8/OpenICS-Atlas.git
+cd OpenICS-Atlas
+python3 -m http.server --directory docs 8000
+```
+
+Then open http://localhost:8000.
+
+Everything the page shows is in [docs/data.js](docs/data.js). A new protocol, check or risk is added there, and nowhere else.
+
+The folder `app/` holds the first version, a Next.js prototype with four protocols. The page in `docs/` replaced it.
+
+## The counts are made up
+
+The device counts on the map are samples that show how such a map is read. They describe no country, and neither the plant nor its devices exist. The atlas has no live data, and it does not scan or contact any device.
+
+It is for defence and teaching. Do not test a system you do not own or have written permission to test. See [docs/ETHICS.md](docs/ETHICS.md).
+
+<!-- about -->
+## The author and the book
+
+<a href="https://cyberingulf.3li.info/"><img src="docs/about/books-en.webp" width="360" align="right" alt="The two books standing side by side, the English textbook in front and the Arabic reference behind it"></a>
+
+OpenICS-Atlas is by [Ali AlEnezi](https://3li.info), a senior security architect in Kuwait who leads security architecture at one of the largest financial institutions in the country and chairs cybersecurity risk committees in the financial sector in Kuwait and the Arabian Gulf.
+
+Its information is used to update his textbook, [Cybersecurity in the Gulf](https://cyberingulf.3li.info/). When a new attack reaches a plant, it is added to the plate of the protocol it used. The pages of the book on attacks that reached the plant are then checked against it. It adds:
+
+- Attacks that really happened, each with the protocol it used, from Stuxnet to FrostyGoop (chapter 2, Threat Actors and Landmark Incidents)
+- A made up plant with eight risks for students to rank by likelihood and impact (chapter 5, Principles of Security Engineering and Risk)
+- Eight industrial protocols compared: which ones ask who is giving the order, and which do not (chapter 14, Critical Infrastructure and Operational Technology)
+- Six lists with 72 checks for a plant, from splitting the network to handling an incident (chapter 14, Critical Infrastructure and Operational Technology)
+
+The [About page](https://siteq8.github.io/OpenICS-Atlas/about/) shows where each of these lands in the book.
+
+<br clear="both">
+
+<div dir="rtl">
+
+## عن الأداة والكتاب
+
+<a href="https://gulfcyber.3li.info/"><img src="docs/about/books-ar.webp" width="360" align="left" alt="الكتابان واقفان جنبا إلى جنب، المرجع العربي في الأمام والكتاب الإنجليزي خلفه"></a>
+
+أطلس لثمانية بروتوكولات تدار بها محطات الماء والكهرباء والمصانع والمباني، يبين لمن يحميها ما ينقص كل بروتوكول منها وكيف يحمى.
+
+أعدها [علي العنزي](https://3li.info)، وهو مهندس وقيادي في أمن المعلومات يقود هندسة الأمن في إحدى كبرى المؤسسات المالية في الكويت، ويرأس لجانا لمخاطر الأمن السيبراني في القطاع المالي في الكويت والخليج العربي.
+
+تستخدم معلومات الأداة في تحديث كتابه [«المرجع الخليجي الشامل في الأمن السيبراني»](https://gulfcyber.3li.info/).
+
+حين يقع هجوم جديد على منشأة صناعية يضاف إلى صفحة البروتوكول الذي استخدمه، ثم يراجع عليه قسم البروتوكولات الصناعية في الكتاب.
+
+- هجمات وقعت فعلا، كل منها مع البروتوكول الذي استخدمه، من Stuxnet إلى FrostyGoop (الفصل 2، التهديدات والمهاجمون)
+- مصنع متخيل فيه ثمانية مخاطر يرتبها الطالب بحسب احتمالها وأثرها (الفصل 3، إدارة المخاطر)
+- مقارنة بين ثمانية بروتوكولات صناعية: أيها يسأل عن هوية من يأمره وأيها لا يسأل (الفصل 12، أمن الأنظمة الصناعية وإنترنت الأشياء)
+- ست قوائم فيها 72 فحصا للمصنع، من تقسيم الشبكة إلى الاستجابة للحوادث (الفصل 12، أمن الأنظمة الصناعية وإنترنت الأشياء)
+
+في [صفحة عن الأداة](https://siteq8.github.io/OpenICS-Atlas/about/ar/) موضع كل إضافة من فصول الكتاب.
+
+<br clear="both">
 
 </div>
-
----
-
-## What is OpenICS-Atlas?
-
-OpenICS-Atlas helps **ICS/OT security defenders** visualize internet-exposed industrial control systems, understand the Purdue Model architecture, and generate practical hardening checklists aligned to IEC 62443, NIST SP 800-82, and NERC CIP.
-
-It runs **entirely offline** with synthetic demo data, or connects to the **Shodan API** (aggregated counts only, no host details) for real exposure data.
-
-### Who is this for?
-
-- **OT Security Engineers**: visualize your exposure landscape
-- **ICS/SCADA Analysts**: protocol-specific risk guidance and mitigations
-- **Compliance Teams**: IEC 62443 / NIST 800-82 / NERC CIP checklists
-- **Security Architects**: Purdue Model reference with zone segmentation
-- **Penetration Testers**: understand ICS attack surface (defensive use only)
-
----
-
-## v2.5 Features
-
-### Interactive Exposure Map
-- World heatmap powered by **Leaflet.js** with dark SCADA-style tile layer
-- Circle markers sized by exposure count, colored by risk severity
-- Click any marker for country-specific protocol exposure popup
-- Country risk table sorted by severity
-
-### 8 ICS/SCADA Protocols
-Full reference for each protocol including port, risk level, description, affected vendors, known CVEs, and specific mitigations:
-
-| Protocol | Port | Risk | Used In |
-|----------|------|------|---------|
-| **Modbus/TCP** | 502 | 🔴 Critical | PLCs, RTUs, SCADA (energy, water, manufacturing) |
-| **DNP3** | 20000 | 🔴 Critical | Electric utilities, water systems |
-| **IEC 60870-5-104** | 2404 | 🟠 High | European/Asian power grids, substations |
-| **MMS / IEC 61850** | 102 | 🟠 High | Electrical substations (GOOSE, SV) |
-| **EtherNet/IP** | 44818 | 🟠 High | Manufacturing (Rockwell/Allen-Bradley) |
-| **OPC UA** | 4840 | 🟡 Medium | Industrial interoperability (secure-by-design) |
-| **BACnet/IP** | 47808 | 🟡 Medium | Building automation (HVAC, fire, access) |
-| **S7comm/S7comm+** | 102 | 🔴 Critical | Siemens S7 PLCs (300/400/1200/1500) |
-
-### Interactive Purdue Model
-- Visual diagram of all 7 Purdue levels (L0, L5 + DMZ)
-- Risk percentage per level with color coding
-- Technologies and components at each level
-- Bar chart showing risk distribution
-- Firewall/DMZ indicators between zones
-
-### Hardening Checklists: 72 Controls
-Interactive checklists with progress tracking, aligned to industry standards:
-
-| Checklist | Controls | Standard |
-|-----------|----------|----------|
-| Network Segmentation | 12 | IEC 62443-3-3 |
-| PLC/RTU Hardening | 12 | NIST 800-82 |
-| Remote Access | 12 | NERC CIP-005 |
-| Monitoring & Detection | 12 | MITRE ATT&CK for ICS |
-| Patch Management | 12 | IEC 62443-2-3 |
-| Incident Response | 12 | NIST SP 800-61 |
-
-### Protocol Distribution Charts
-- **Doughnut chart**: global exposure distribution across all 8 protocols
-- **Bar chart**: Purdue level risk assessment
-- **Country table**: top 15 countries ranked by exposure with risk badges
-
-### Industrial SCADA Aesthetic
-- Dark control room theme with scanline overlay
-- IBM Plex Mono + IBM Plex Sans typography
-- Amber/cyan/red/green color system matching real HMI displays
-- Responsive design for desktop, tablet, and mobile
-
----
-
-## Quick Start
-
-### Option 1: GitHub Pages (No Install)
-
-Visit **[https://siteq8.github.io/OpenICS-Atlas](https://siteq8.github.io/OpenICS-Atlas)**, runs entirely in the browser with demo data.
-
-### Option 2: Local (Static)
-
-```bash
-git clone https://github.com/SiteQ8/OpenICS-Atlas.git
-cd OpenICS-Atlas
-open docs/index.html
-```
-
-### Option 3: Next.js Development Server
-
-```bash
-git clone https://github.com/SiteQ8/OpenICS-Atlas.git
-cd OpenICS-Atlas
-npm install
-npm run dev
-# Open http://localhost:3000
-```
-
-### Option 4: With Shodan API (Optional)
-
-Create `.env.local`:
-```
-SHODAN_API_KEY=YOUR_KEY_HERE
-```
-
-The Shodan proxy (`/api/shodan`) returns **only aggregated counts**, no host IPs or banners are ever exposed.
-
----
-
-## Repository Structure
-
-```
-OpenICS-Atlas/
-├── docs/                     # Static GitHub Pages site (v2.5 GUI)
-│   ├── index.html            # Complete standalone app
-│   └── screenshots/          # README assets
-├── app/                      # Next.js UI (map, protocol pages, blueprints)
-│   ├── api/shodan/           # Shodan aggregation proxy
-│   ├── blueprints/           # Purdue/DMZ visual guides
-│   └── protocol/[name]/      # Protocol detail pages
-├── blueprints/               # Purdue/DMZ/jump-host diagrams
-├── checklists/               # Hardening checklists (Markdown)
-├── policies/                 # iptables/nftables templates
-├── labs/                     # Offline mini-labs
-│   └── modbus_mock/          # Mock Modbus server (Docker)
-├── data/demo/                # Synthetic demo data
-├── components/               # React components (MapView, etc.)
-└── docs/                     # Documentation
-```
-
----
-
-## Demo Data
-
-Demo data: the results shown on the live demo are hardcoded samples that only show how the tool works. The exposure counts and assets in them are synthetic and describe no real deployment. Live counts appear only when you connect your own Shodan key.
-
-All exposure data is **synthetic** and does not represent real-world ICS deployments. The data is structured to demonstrate realistic patterns:
-
-- **30+ countries** with exposure counts per protocol
-- **8 protocols** with port, risk, vendor, CVE, and mitigation data
-- **7 Purdue levels** with risk assessments
-- **72 hardening controls** across 6 categories
-
----
-
-## Ethics & Safety
-
-OpenICS-Atlas is strictly for **defensive education**.
-
-- The Shodan proxy exposes **only aggregated statistics**: no IPs, banners, or identifying data
-- All demo data is **synthetic**: no real deployments are mapped
-- Do **not** use this tool to target, scan, or exploit any device
-- Follow responsible disclosure practices per your organization's policy
-- Comply with all applicable laws and regulations in your jurisdiction
-
-See [docs/ETHICS.md](docs/ETHICS.md) for the full ethics statement.
-
----
-
-## Standards Referenced
-
-| Standard | Description |
-|----------|-------------|
-| **IEC 62443** | Industrial Automation and Control Systems Security |
-| **NIST SP 800-82** | Guide to Industrial Control Systems Security |
-| **NERC CIP** | Critical Infrastructure Protection (North American power grid) |
-| **ISA/IEC 62443-3-3** | System Security Requirements and Security Levels |
-| **IEC 62351** | Power Systems Management: Data and Communications Security |
-| **MITRE ATT&CK for ICS** | Adversary tactics and techniques for industrial control systems |
-| **CISA ICS-CERT** | Industrial Control Systems Cyber Emergency Response Team |
-
----
-
-## Contributing
-
-Contributions welcome, especially:
-
-- **More protocols**: PROFINET, HART-IP, Foundation Fieldbus, CC-Link
-- **More checklists**: ISA/IEC 62443-4-2, NIST CSF for OT
-- **Improved maps**: GeoJSON country boundaries, choropleth
-- **Lab environments**: more Docker mock services (DNP3, BACnet)
-- **Documentation**: protocol deep-dives, vendor-specific guides
-- **Translations**: Arabic, German, French, Spanish, Chinese
-
-See [CONTRIBUTING.md](CONTRIBUTING.md) for guidelines.
-
----
+<!-- /about -->
 
 ## License
 
-Apache License 2.0, see [LICENSE](LICENSE).
-
----
-
-<div align="center">
-  <sub>🏭 OpenICS-Atlas, For defensive education only</sub><br>
-  <sub>Built by <a href="https://github.com/SiteQ8">@SiteQ8</a>, Ali AlEnezi 🇰🇼</sub><br>
-  <sub>IEC 62443 · NIST 800-82 · NERC CIP · MITRE ATT&CK for ICS</sub>
-</div>
+Apache License 2.0, see [LICENSE](LICENSE). The land on the map comes from Natural Earth, which is in the public domain.

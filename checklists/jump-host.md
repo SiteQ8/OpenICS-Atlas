@@ -1,10 +1,10 @@
-# Jump Host Hardening Checklist
+# Hardening the jump host
 
-- Enforce MFA for all interactive sessions
-- Record sessions (keystroke + screen) and store in tamper-evident logs
-- Restrict clipboard, drive mapping, file transfers by default
-- Time-bound access windows with auto-termination
-- Baseline OS hardening (CIS/NIST-aligned), minimal software footprint
-- Centralize logs to the ICS DMZ SIEM/collector
-- Daily integrity checks for critical binaries/configs (FIM)
-- Disable local admin except for break-glass accounts with auditing
+- A second factor for every session
+- Sessions recorded, keys and screen, in logs that cannot be changed afterwards
+- Clipboard, drive mapping and file transfer off by default
+- Access for a set window, which closes by itself
+- A hardened operating system with as little software as possible
+- Logs sent to the collector in the DMZ
+- Daily integrity check of the important programs and settings
+- No local administrator, except an emergency account whose use is reviewed
