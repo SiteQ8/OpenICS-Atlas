@@ -1,8 +1,8 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="960" height="400">
   <style>
-    .box { fill:#eef2ff; stroke:#6366f1; stroke-width:2; }
-    .label { font: 14px sans-serif; fill:#111827; }
-    .title { font: bold 16px sans-serif; fill:#111827; }
+    .box { fill:#e9eff2; stroke:#0b6170; stroke-width:1.5; }
+    .label { font: 14px sans-serif; fill:#14304f; }
+    .title { font: bold 16px sans-serif; fill:#14304f; }
   </style>
   <rect x="20" y="20" width="920" height="60" class="box"/><text x="30" y="55" class="title">Level 5: Enterprise (ERP/Email/HR)</text>
   <rect x="20" y="90" width="920" height="60" class="box"/><text x="30" y="125" class="title">Level 4: Site Business (MES/Historians)</text>
