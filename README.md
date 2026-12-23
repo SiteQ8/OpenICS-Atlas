@@ -1,23 +1,18 @@
-<!-- logo -->
-<p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="docs/about/logo-dark.svg">
-    <img src="docs/about/logo.svg" height="84" alt="OpenICS-Atlas">
-  </picture>
-</p>
-<!-- /logo -->
+# <img src="docs/about/mark.svg" width="36" height="36" alt="" align="center"> OpenICS-Atlas
 
-# OpenICS-Atlas
+<!-- film -->
+![Ten seconds of the atlas: the protocol of the power grids is chosen, and its page shows what it lacks, how to protect it and the attacks that used it](docs/about/flow.gif)
 
-An atlas of eight protocols that run water, power, factories and buildings. Each one has a plate: what it is used for, what it lacks, how to protect it, the attacks that used it and known flaws in products that speak it. Beside the plates are the Purdue levels, six checklists and a made up plant to practise on.
+Eight protocols that run plants, and the protection each one lacks.
 
-**[Open the atlas](https://siteq8.github.io/OpenICS-Atlas/)**. It runs in the browser, and the ticks on the checklists stay there.
+**[Open it](https://siteq8.github.io/OpenICS-Atlas/)** | [How it works](https://siteq8.github.io/OpenICS-Atlas/about/) | [بالعربية](#بالعربية)
+<!-- /film -->
 
-![The atlas open on Modbus/TCP](docs/screenshots/atlas.png)
+Each protocol has a plate: where it is used, what it lacks, how to protect it, the attacks that used it and known flaws in products that speak it. Beside the plates are the Purdue levels, six checklists and a made-up plant to practise on. The ticks on the checklists stay in your browser.
 
 ## The plates
 
-| Protocol | Port | Used in | Sign in | Encryption | The safer form of it |
+| Protocol | Port | Used in | Sign-in | Encryption | The safer form of it |
 | --- | --- | --- | --- | --- | --- |
 | Modbus/TCP | TCP 502 | Water, energy and factories | None | None | Modbus/TCP Security, over TLS on port 802 |
 | DNP3 | TCP 20000 | Electricity and water utilities | Optional | None | Secure Authentication, inside TLS or a VPN |
@@ -65,50 +60,38 @@ Everything the page shows is in [docs/data.js](docs/data.js). A new protocol, ch
 
 The folder `app/` holds the first version, a Next.js prototype with four protocols. The page in `docs/` replaced it.
 
-## The counts are made up
+## The counts are invented
 
-The device counts on the map are samples that show how such a map is read. They describe no country, and neither the plant nor its devices exist. The atlas has no live data, and it does not scan or contact any device.
+The device counts on the map show how such a map is read. They describe no country, and neither the plant nor its devices exist. The atlas has no live data, and it does not scan or contact any device.
 
 It is for defence and teaching. Do not test a system you do not own or have written permission to test. See [docs/ETHICS.md](docs/ETHICS.md).
 
 <!-- about -->
-## The author and the book
+## In my textbook
 
-<a href="https://cyberingulf.3li.info/"><img src="docs/about/books-en.webp" width="360" align="right" alt="The two books standing side by side, the English textbook in front and the Arabic reference behind it"></a>
+<a href="https://cyberingulf.3li.info/"><img src="docs/about/books-en.webp" width="280" align="right" alt="The two books standing side by side, the English textbook in front and the Arabic reference behind it"></a>
 
-OpenICS-Atlas is by [Ali AlEnezi](https://3li.info), a senior security architect in Kuwait who leads security architecture at one of the largest financial institutions in the country and chairs cybersecurity risk committees in the financial sector in Kuwait and the Arabian Gulf.
+The comparison of the eight protocols and the checklists are in the chapter on operational technology of my textbook, [Cybersecurity in the Gulf](https://cyberingulf.3li.info/), and the attacks are in the one on threat actors. When a new attack reaches a plant, I write it on the page of its protocol here first.
 
-Its information is used to update his textbook, [Cybersecurity in the Gulf](https://cyberingulf.3li.info/). Each protocol in the atlas carries the attacks that went through it. A new attack on a plant goes onto its plate here, and from there into the pages of the book on attacks that reached the plant. It adds:
-
-- Attacks that really happened, each with the protocol it used, from Stuxnet to FrostyGoop (chapter 2, Threat Actors and Landmark Incidents)
-- A made-up plant with eight risks for students to rank by likelihood and impact (chapter 5, Principles of Security Engineering and Risk)
-- Eight industrial protocols compared: which ones ask who is giving the order, and which do not (chapter 14, Critical Infrastructure and Operational Technology)
-- Six lists with 72 checks for a plant, from splitting the network to handling an incident (chapter 14, Critical Infrastructure and Operational Technology)
-
-The [About page](https://siteq8.github.io/OpenICS-Atlas/about/) shows where each of these lands in the book.
+OpenICS-Atlas is the work of [Ali AlEnezi](https://3li.info), a senior security architect in Kuwait. [My other tools](https://github.3li.info/)
 
 <br clear="both">
 
 <div dir="rtl">
 
-## عن الأداة والكتاب
+## بالعربية
 
-<a href="https://gulfcyber.3li.info/"><img src="docs/about/books-ar.webp" width="360" align="left" alt="الكتابان واقفان جنبا إلى جنب، المرجع العربي في الأمام والكتاب الإنجليزي خلفه"></a>
+<!-- film-ar -->
+ثمانية بروتوكولات تشغل المصانع والمحطات، وما ينقص كلا منها من حماية.
 
-أطلس لثمانية بروتوكولات تدار بها محطات الماء والكهرباء والمصانع والمباني، يبين لمن يحميها ما ينقص كل بروتوكول منها وكيف يحمى.
+**[افتحها](https://siteq8.github.io/OpenICS-Atlas/)** | [شرحها](https://siteq8.github.io/OpenICS-Atlas/about/ar/)
+<!-- /film-ar -->
 
-الأداة من إعداد [علي العنزي](https://3li.info)، وهو مهندس وقيادي في أمن المعلومات يقود هندسة الأمن في إحدى كبرى المؤسسات المالية في الكويت، ويرأس لجانا لمخاطر الأمن السيبراني في القطاع المالي في الكويت والخليج العربي.
+<a href="https://gulfcyber.3li.info/"><img src="docs/about/books-ar.webp" width="280" align="left" alt="الكتابان واقفان جنبا إلى جنب، المرجع العربي في الأمام والكتاب الإنجليزي خلفه"></a>
 
-تستخدم معلومات الأداة في تحديث كتابه [«المرجع الخليجي الشامل في الأمن السيبراني»](https://gulfcyber.3li.info/).
+مقارنة البروتوكولات الثمانية وقوائم الفحص في فصل أمن الأنظمة الصناعية من كتابي [«المرجع الخليجي الشامل في الأمن السيبراني»](https://gulfcyber.3li.info/)، والهجمات في فصل التهديدات والمهاجمين، وإذا وقع هجوم جديد على منشأة كتبته في صفحة بروتوكوله هنا أولا.
 
-لكل بروتوكول في الأطلس الهجمات التي مرت به، فالهجوم الجديد على منشأة صناعية يدخل صفحته هنا، ومنها إلى قسم البروتوكولات الصناعية في الكتاب.
-
-- هجمات وقعت فعلا، كل منها مع البروتوكول الذي استخدمه، من Stuxnet إلى FrostyGoop (الفصل 2، التهديدات والمهاجمون)
-- مصنع متخيل فيه ثمانية مخاطر يرتبها الطالب بحسب احتمالها وأثرها (الفصل 3، إدارة المخاطر)
-- مقارنة بين ثمانية بروتوكولات صناعية: أيها يسأل عن هوية من يأمره وأيها لا يسأل (الفصل 12، أمن الأنظمة الصناعية وإنترنت الأشياء)
-- ست قوائم فيها 72 فحصا للمصنع، من تجزئة الشبكة إلى الاستجابة للحوادث (الفصل 12، أمن الأنظمة الصناعية وإنترنت الأشياء)
-
-في [صفحة عن الأداة](https://siteq8.github.io/OpenICS-Atlas/about/ar/) موضع كل إضافة من فصول الكتاب.
+&rlm;OpenICS-Atlas من عمل [علي العنزي](https://3li.info)، وهو مهندس وقيادي في أمن المعلومات في الكويت، و[هذه بقية أدواتي](https://github.3li.info/ar/).
 
 <br clear="both">
 

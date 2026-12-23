@@ -8,7 +8,7 @@ const PLATES = [
     signin: 'None', crypto: 'None', safer: 'Modbus/TCP Security, over TLS on port 802',
     todo: ['Keep port 502 inside the control network, and never on the internet', 'Allow writes only from the stations that need them', 'Alert on a write that comes from a new address', 'Put a gateway that speaks TLS in front of devices you cannot replace'],
     attacks: ['FrostyGoop, 2024: wrote to heating controllers in Lviv, Ukraine, and left apartment buildings cold in winter'],
-    flaws: [['CVE-2021-22779', 'Schneider Electric Modicon: the sign in to the controller can be bypassed'], ['CVE-2020-7559', 'Schneider Electric PLC simulator: a crafted Modbus request crashes it']],
+    flaws: [['CVE-2021-22779', 'Schneider Electric Modicon: the sign-in to the controller can be bypassed'], ['CVE-2020-7559', 'Schneider Electric PLC simulator: a crafted Modbus request crashes it']],
     counts: { US: 320, CN: 180, DE: 88, IN: 70, FR: 60, BR: 55, GB: 45, CA: 44, JP: 40, RU: 35, AU: 21, IT: 18, KR: 16, SA: 13, MX: 12, AE: 9, TR: 8, KW: 6, PL: 5, ZA: 4 }
   },
   {
@@ -24,9 +24,9 @@ const PLATES = [
     id: 'iec104', name: 'IEC 60870-5-104', port: 'TCP 2404', used: 'Power grids, from control centre to substation',
     about: 'Remote control of a power grid over TCP. A station that accepts the connection accepts the command, and two pieces of malware were built on exactly that.',
     signin: 'None', crypto: 'None', safer: 'IEC 62351, parts 3 and 5',
-    todo: ['Ask for IEC 62351 when you buy new equipment', 'Send readings out through a one way device where no command has to come in', 'Separate each substation from the others', 'Alert on a command that does not come from the control centre'],
-    attacks: ['Industroyer, 2016: opened breakers at a transmission substation near Kyiv, Ukraine', 'Industroyer2, 2022: aimed at high voltage substations in Ukraine and stopped in time'],
-    flaws: [['CVE-2018-10603', 'Martem substation gateways: commands are accepted with no sign in']],
+    todo: ['Ask for IEC 62351 when you buy new equipment', 'Send readings out through a one-way device where no command has to come in', 'Separate each substation from the others', 'Alert on a command that does not come from the control centre'],
+    attacks: ['Industroyer, 2016: opened breakers at a transmission substation near Kyiv, Ukraine', 'Industroyer2, 2022: aimed at high-voltage substations in Ukraine and stopped in time'],
+    flaws: [['CVE-2018-10603', 'Martem substation gateways: commands are accepted with no sign-in']],
     counts: { DE: 52, FR: 45, CN: 38, IT: 30, ES: 28, GB: 22, PL: 18, SE: 15, CZ: 12, RO: 10, AT: 8, NO: 7, CH: 6, JP: 5, IN: 4 }
   },
   {
@@ -92,7 +92,7 @@ const CHECKLISTS = [
   { title: 'Zones and conduits', standard: 'IEC 62443-3-2 and 3-3', items: [
     'Group the plant into zones and write down the conduits between them',
     'Put a firewall between each pair of levels',
-    'Send data from level 3 to level 4 through a one way device where nothing has to come back',
+    'Send data from level 3 to level 4 through a one-way device where nothing has to come back',
     'Turn off routing between VLANs that have no reason to talk',
     'Block every connection that starts in the business network and ends in levels 0 to 2',
     'Use firewalls that understand the industrial protocols you run',

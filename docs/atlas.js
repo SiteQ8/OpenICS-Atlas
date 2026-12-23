@@ -73,7 +73,7 @@
 
     $('p-name').textContent = plate.name;
     $('p-about').textContent = plate.about;
-    fill($('p-facts'), [['Port', plate.port], ['Used in', plate.used], ['Sign in', plate.signin], ['Encryption', plate.crypto], ['Safer form', plate.safer]].map(function (f) {
+    fill($('p-facts'), [['Port', plate.port], ['Used in', plate.used], ['Sign-in', plate.signin], ['Encryption', plate.crypto], ['Safer form', plate.safer]].map(function (f) {
       var d = el('div');
       d.appendChild(el('dt', '', f[0]));
       d.appendChild(el('dd', '', f[1]));
@@ -121,7 +121,7 @@
     });
     fill($('c-rows'), PLATES.map(function (p) {
       var weak = function (t) { return /^None/.test(t) ? 'gap' : ''; };
-      return row(cell(p.name), cell(p.port, 'Port'), cell(p.signin, 'Sign in', weak(p.signin)), cell(p.crypto, 'Encryption', weak(p.crypto)), cell(p.safer, 'Safer form'));
+      return row(cell(p.name), cell(p.port, 'Port'), cell(p.signin, 'Sign-in', weak(p.signin)), cell(p.crypto, 'Encryption', weak(p.crypto)), cell(p.safer, 'Safer form'));
     }));
     show(PLATES[0].id);
   }
